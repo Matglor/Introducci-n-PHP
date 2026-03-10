@@ -1,0 +1,172 @@
+body {
+    background-color: #121212;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.music-container {
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 500px;
+    width: 100%;
+}
+
+/* Estilo de los Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2a2a2a;
+    color: white;
+    box-sizing: border-box; /* Evita que el input se salga del contenedor */
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: 2px solid #1db954;
+    background: #333;
+}
+
+/* Rejilla de botones */
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Estilo base de botones */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+/* Colores por función */
+.btn-primary { background-color: #535353; color: white; }
+.btn-secondary { background-color: #212121; color: #b3b3b3; border: 1px solid #535353; }
+.btn-accent { background-color: #1db954; color: black; } /* Verde Spotify */
+.btn-danger { background-color: #e91e63; color: white; }
+.btn-info { background-color: #2196f3; color: white; }
+
+/* El párrafo de mensajes */
+p {
+    min-height: 20px;
+    color: #1db954;
+    font-size: 0.9rem;
+    text-align: center;
+}
+/* Estilos adicionales para las etiquetas de texto (los <p> que agregaste) */
+.music-container p:not(#mensaje) {
+    color: #b3b3b3; /* Gris claro tipo Spotify */
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    margin-top: 15px;
+    text-align: left; /* Alineado a la izquierda para los labels */
+}
+
+/* Ajuste para el mensaje de estado */
+#mensaje {
+    color: #1db954;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin: 15px 0;
+    min-height: 1.2em;
+    text-align: center;
+}
+
+/* Efecto de foco en los botones para accesibilidad */
+button:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+/* Animación sutil al aparecer el contenedor */
+.music-container {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Estilo para los títulos de los inputs (Buscar por...) */
+.music-container p:not(#mensaje) {
+    color: #1db954; /* Verde para resaltar el campo */
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 15px 0 5px 5px; /* Espaciado equilibrado */
+    display: flex;
+    align-items: center;
+}
+
+/* Bolita decorativa antes del texto (opcional) */
+.music-container p:not(#mensaje)::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: #1db954;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+/* Estilo para el párrafo de mensajes de error o éxito */
+#mensaje {
+    background: rgba(29, 185, 84, 0.1);
+    color: #1db954;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    text-align: center;
+    margin: 20px 0;
+    border: 1px dashed rgba(29, 185, 84, 0.3);
+    min-height: 18px;
+}
+/* Ajuste para que el mensaje no rompa el diseño de los botones */
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#mensaje {
+    grid-column: span 2; /* Si está dentro del grid, que ocupe las dos columnas */
+    text-align: center;
+    padding: 10px;
+    color: #1db954;
+    font-weight: bold;
+    background: rgba(255,255,255,0.05);
+    border-radius: 5px;
+}
+
+/* Estilo para los textos "Buscar por..." */
+.music-container p:not(#mensaje) {
+    color: #1db954;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin: 15px 0 5px;
+    font-weight: bold;
+}
